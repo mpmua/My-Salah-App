@@ -54,7 +54,7 @@ const BottomSheetThemeOptions = ({
             color="primary"
             labelPlacement="start"
             justify="space-between"
-            className="w-full border-b border-[color:var(--table-row-border-color)] px-4 py-4 text-base font-semibold leading-snug [--color:var(--secondary-text-color)] [&::part(label)]:whitespace-normal before:absolute before:left-0 before:top-1/2 before:h-7 before:w-1 before:-translate-y-1/2 before:rounded-full aria-checked:before:bg-[var(--ion-color-primary)]"
+            className="w-full border-b border-[color:var(--table-row-border-color)] px-4 py-4 text-base font-semibold leading-snug [--color:var(--secondary-text-color)] [&::part(label)]:whitespace-normal"
           >
             Light
           </IonRadio>
@@ -64,7 +64,7 @@ const BottomSheetThemeOptions = ({
             color="primary"
             labelPlacement="start"
             justify="space-between"
-            className="w-full border-b border-[color:var(--table-row-border-color)] px-4 py-4 text-base font-semibold leading-snug [--color:var(--secondary-text-color)] [&::part(label)]:whitespace-normal before:absolute before:left-0 before:top-1/2 before:h-7 before:w-1 before:-translate-y-1/2 before:rounded-full aria-checked:before:bg-[var(--ion-color-primary)]"
+            className="w-full border-b border-[color:var(--table-row-border-color)] px-4 py-4 text-base font-semibold leading-snug [--color:var(--secondary-text-color)] [&::part(label)]:whitespace-normal"
           >
             Dark
           </IonRadio>
@@ -74,7 +74,7 @@ const BottomSheetThemeOptions = ({
             color="primary"
             labelPlacement="start"
             justify="space-between"
-            className="w-full px-4 py-4 text-base font-semibold leading-snug [--color:var(--secondary-text-color)] [&::part(label)]:whitespace-normal before:absolute before:left-0 before:top-1/2 before:h-7 before:w-1 before:-translate-y-1/2 before:rounded-full aria-checked:before:bg-[var(--ion-color-primary)]"
+            className="w-full px-4 py-4 text-base font-semibold leading-snug [--color:var(--secondary-text-color)] [&::part(label)]:whitespace-normal"
           >
             <span>
               System
