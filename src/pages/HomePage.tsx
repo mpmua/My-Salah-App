@@ -11,7 +11,7 @@ import {
   SalahByDateObjType,
 } from "../types/types";
 import { useEffect, useRef, useState } from "react";
-import { getMissedSalahCount } from "../utils/helpers";
+import { getMissedSalahCount, updateUserPrefs } from "../utils/helpers";
 import { SQLiteDBConnection } from "@capacitor-community/sqlite";
 import {
   IonButton,
@@ -223,6 +223,31 @@ const HomePage = ({
             </div>
           </IonToolbar>
         )}
+        {getMissedSalahCount(missedSalahList) > 0 &&
+          userPreferences.showMissedSalahCount === "1" &&
+          userPreferences.isMissedSalahToolTipShown === "0" &&
+          !isMultiEditMode && (
+            <div className="absolute inset-x-4 top-full z-10 mt-2 flex items-start gap-3 rounded-[0.875rem] bg-[var(--sheet-group-bg)] px-3.5 py-3 text-sm leading-snug">
+              <p className="flex-1">
+                Tap this icon to see your missed Salah and mark them as made
+                up.
+              </p>
+              <button
+                type="button"
+                className="font-semibold text-[var(--current-salah-color)]"
+                onClick={async () => {
+                  await updateUserPrefs(
+                    dbConnection,
+                    "isMissedSalahToolTipShown",
+                    "1",
+                    setUserPreferences,
+                  );
+                }}
+              >
+                Got it
+              </button>
+            </div>
+          )}
       </IonHeader>
       <IonContent>
         <motion.section
