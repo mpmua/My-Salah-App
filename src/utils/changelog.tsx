@@ -4,9 +4,53 @@ import { Capacitor } from "@capacitor/core";
 // 2.Change verisonNum of the first object in changeLogs to a string number (eg "3.0")
 // 3. Add new object to changeLogs Array with its versionNum being the variable LATEST_APP_VERSION
 
-export const LATEST_APP_VERSION: string = "5.5";
+export const LATEST_APP_VERSION: string = "5.7";
 
 export const changeLogs = [
+  {
+    versionNum: LATEST_APP_VERSION,
+    changes: [
+      {
+        heading: "Fix: Streak Counter",
+        text: (
+          <>
+            <strong>Fixed:</strong> Your first day of tracking now counts
+            towards your streak.
+          </>
+        ),
+      },
+      {
+        heading: "Improvement: Missed Salah Tip",
+        text: (
+          <>
+            <strong>Improved:</strong> The tip that points out the missed Salah
+            counter has a new look. It now also appears after marking Salah as
+            missed with Bulk update, and it no longer stays on screen when you
+            switch to another page.
+          </>
+        ),
+      },
+      {
+        heading: "Improvement: Onboarding Tips",
+        text: (
+          <>
+            <strong>Improved:</strong> The tips at the end of onboarding are
+            clearer, and they now show one at a time.
+          </>
+        ),
+      },
+      {
+        heading: "Improvement: Design Tweaks",
+        text: (
+          <>
+            <strong>Improved:</strong> The streak history, the calendar's day
+            view and the Theme setting have been tidied up, and a few stray
+            divider lines have been removed.
+          </>
+        ),
+      },
+    ],
+  },
   ...(Capacitor.getPlatform() === "ios"
     ? [
         {
@@ -26,7 +70,7 @@ export const changeLogs = [
       ]
     : []),
   {
-    versionNum: LATEST_APP_VERSION,
+    versionNum: "5.5",
     changes: [
       {
         heading: "Improvement: A Refreshed Look",
