@@ -280,7 +280,7 @@ const SalahTable = ({
                               !isMultiEditMode &&
                               salahName === "Fajr" &&
                               rowData.date === format(new Date(), "yyyy-MM-dd")
-                                ? "!rounded-full outline outline-2 outline-offset-[6px] outline-[var(--current-salah-color)]"
+                                ? "!rounded-full outline outline-2 outline-offset-[6px] outline-[var(--current-salah-color)] animate-ring-pulse"
                                 : ""
                             } 
                                 `}

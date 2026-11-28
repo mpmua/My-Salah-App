@@ -6,6 +6,15 @@
   .pb-env-safe-area-inset-bottom {
     padding-bottom: env(safe-area-inset-bottom);
   }
+  .animate-ring-pulse {
+    animation: ring-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+@keyframes ring-pulse {
+  50% {
+    outline-color: transparent;
+  }
 }
 
 :root {
