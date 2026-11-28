@@ -11,6 +11,7 @@ interface MissedSalahCounterProps {
   setShowMissedSalahsSheet: React.Dispatch<React.SetStateAction<boolean>>;
   missedSalahList: SalahByDateObjType;
   userPreferences: userPreferencesType;
+  showMultiEditIntro: boolean;
 }
 
 const MissedSalahCounter = ({
@@ -20,6 +21,7 @@ const MissedSalahCounter = ({
   missedSalahList,
   setUserPreferences,
   userPreferences,
+  showMultiEditIntro,
 }: MissedSalahCounterProps) => {
   return (
     <div
@@ -41,7 +43,8 @@ const MissedSalahCounter = ({
     >
       <div
         className={`flex h-[30px] items-center gap-[5px] rounded-full bg-[var(--missed-counter-bg)] pl-[9px] pr-[11px] text-sm font-semibold text-[var(--missed-counter-text)] ${
-          userPreferences.isMissedSalahToolTipShown === "0"
+          userPreferences.isMissedSalahToolTipShown === "0" &&
+          !showMultiEditIntro
             ? "outline outline-2 outline-offset-1 outline-[var(--current-salah-color)] animate-ring-pulse"
             : ""
         }`}

@@ -121,6 +121,7 @@ const HomePage = ({
                   missedSalahList={missedSalahList}
                   setUserPreferences={setUserPreferences}
                   userPreferences={userPreferences}
+                  showMultiEditIntro={showMultiEditIntro}
                 />
               ) : null}
             </IonButton>
@@ -226,6 +227,7 @@ const HomePage = ({
         {getMissedSalahCount(missedSalahList) > 0 &&
           userPreferences.showMissedSalahCount === "1" &&
           userPreferences.isMissedSalahToolTipShown === "0" &&
+          !showMultiEditIntro &&
           !isMultiEditMode && (
             <div className="absolute inset-x-4 top-full z-10 mt-2 flex items-start gap-3 rounded-[0.875rem] bg-[var(--sheet-group-bg)] px-3.5 py-3 text-sm leading-snug">
               <p className="flex-1">
