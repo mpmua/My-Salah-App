@@ -237,8 +237,8 @@ const BottomSheetSalahStatus = ({
       if (Capacitor.isNativePlatform()) {
         if (
           incrementedSaveButtonTapCount === 2 ||
-          incrementedSaveButtonTapCount === 8 ||
-          incrementedSaveButtonTapCount === 15 ||
+          incrementedSaveButtonTapCount === 10 ||
+          incrementedSaveButtonTapCount === 25 ||
           incrementedSaveButtonTapCount % 50 === 0
         ) {
           InAppReview.requestReview();
