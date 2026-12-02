@@ -964,7 +964,6 @@ const App = () => {
                   setUserPreferences={setUserPreferences}
                   handleSalahTrackingDataFromDB={handleSalahTrackingDataFromDB}
                   isAppActive={isAppActive}
-                  handleTheme={handleTheme}
                   fetchDataFromDB={fetchDataFromDB}
                   userPreferences={userPreferences}
                   setShowSalahTimesSettingsSheet={

@@ -12,7 +12,6 @@ interface BottomSheetAboutUsProps {
   triggerId: string;
   setUserPreferences: React.Dispatch<React.SetStateAction<userPreferencesType>>;
   userPreferencesTheme: themeType;
-  handleTheme: (theme?: themeType) => string;
 }
 
 const BottomSheetThemeOptions = ({

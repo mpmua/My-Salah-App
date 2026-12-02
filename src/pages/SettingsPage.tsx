@@ -6,7 +6,6 @@ import SettingIndividual from "../components/Settings/SettingIndividual";
 import {
   DBResultSalahStatusDataType,
   LocationsDataObjTypeArr,
-  themeType,
   userPreferencesType,
 } from "../types/types";
 import { Filesystem, Encoding, Directory } from "@capacitor/filesystem";
@@ -50,7 +49,6 @@ interface SettingsPageProps {
     userStartDate: string,
   ) => Promise<void>;
   isAppActive: boolean;
-  handleTheme: (theme?: themeType) => string;
   fetchDataFromDB: (isDBImported?: boolean) => Promise<void>;
   setUserPreferences: React.Dispatch<React.SetStateAction<userPreferencesType>>;
   setShowSalahTimesSettingsSheet: React.Dispatch<React.SetStateAction<boolean>>;
@@ -65,7 +63,6 @@ const SettingsPage = ({
   dbConnection,
   handleSalahTrackingDataFromDB,
   isAppActive,
-  handleTheme,
   fetchDataFromDB,
   setUserPreferences,
   setShowSalahTimesSettingsSheet,
@@ -342,7 +339,6 @@ const SettingsPage = ({
                 triggerId={"open-theme-options-sheet"}
                 setUserPreferences={setUserPreferences}
                 userPreferencesTheme={userPreferences.theme}
-                handleTheme={handleTheme}
               />
               <div className="group pl-[1.125rem]">
                 <div className="flex items-center justify-between gap-3 border-t border-[color:var(--sheet-divider-color)] py-3 pr-[1.125rem] group-first:border-t-0">
