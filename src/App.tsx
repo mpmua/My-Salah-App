@@ -29,7 +29,6 @@ import StatsPage from "./pages/StatsPage";
 
 import { LATEST_APP_VERSION } from "./utils/changelog";
 import {
-  checkNotificationPermissions,
   updateUserPrefs,
   setStatusAndNavBarBGColor,
   getSalahTimes,
@@ -129,8 +128,7 @@ const App = () => {
     [],
   );
   const [isMultiEditMode, setIsMultiEditMode] = useState<boolean>(false);
-  const [showMultiEditIntro, setShowMultiEditIntro] =
-    useState<boolean>(false);
+  const [showMultiEditIntro, setShowMultiEditIntro] = useState<boolean>(false);
   const [streakDatesObjectsArr, setStreakDatesObjectsArr] = useState<
     streakDatesObjType[]
   >([]);
@@ -517,7 +515,7 @@ const App = () => {
 
       await toggleDBConnection(dbConnection, "open");
 
-      let DBResultPreferences = await dbConnection.current.query(
+      const DBResultPreferences = await dbConnection.current.query(
         `SELECT * FROM userPreferencesTable`,
       );
 
@@ -557,12 +555,6 @@ const App = () => {
 
       setUserLocations(DBResultLocations.values);
 
-      const userNotificationPermission = await checkNotificationPermissions();
-
-      const notificationValue = DBResultPreferences.values.find(
-        (row) => row.preferenceName === "dailyNotification",
-      );
-
       const isExistingUser =
         DBResultPreferences.values.find(
           (row) => row.preferenceName === "isExistingUser",
@@ -579,37 +571,6 @@ const App = () => {
         setOnboardingMode("newUser");
       }
 
-      if (
-        userNotificationPermission !== "granted" &&
-        notificationValue === "1"
-      ) {
-        try {
-          await updateUserPrefs(
-            dbConnection,
-            "dailyNotification",
-            "0",
-            setUserPreferences,
-          );
-          await toggleDBConnection(dbConnection, "open");
-
-          // const locationPref = "location";
-          // await dbConnection.current.run(
-          //   `DELETE FROM userPreferencesTable WHERE preferenceName = ?`,
-          //   [locationPref]
-          // );
-
-          DBResultPreferences = await dbConnection.current.query(
-            `SELECT * FROM userPreferencesTable`,
-          );
-        } catch (error) {
-          console.error(
-            "Error modifying dailyNotification value in database:",
-            error,
-          );
-        } finally {
-          await toggleDBConnection(dbConnection, "close");
-        }
-      }
       try {
         if (!DBResultPreferences || !DBResultPreferences.values) {
           throw new Error(
