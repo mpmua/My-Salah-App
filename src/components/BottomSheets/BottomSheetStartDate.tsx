@@ -71,6 +71,7 @@ const BottomSheetStartDate = ({
       isOpen={showStartDateSheet}
       onDidDismiss={() => {
         setShowStartDateSheet(false);
+        setSelectedStartDate(null);
       }}
       ref={modal}
       mode="ios"
@@ -89,9 +90,23 @@ const BottomSheetStartDate = ({
             {format(parseISO(currentStartDate), "do MMMM yyyy")}
           </p>
           <p className="mt-5 mb-2 font-semibold">New start date</p>
-          <div className="relative rounded-md border border-[color:var(--sheet-group-border)] bg-[var(--sheet-group-bg)]">
+          <div className="relative flex h-10 items-center justify-between rounded-md border border-[color:var(--sheet-group-border)] bg-[var(--sheet-group-bg)] pl-3.5 pr-3 text-sm">
+            <span
+              className={
+                selectedStartDate ? "" : "text-[var(--secondary-text-color)]"
+              }
+            >
+              {selectedStartDate
+                ? format(parseISO(selectedStartDate), "do MMMM yyyy")
+                : "Select date"}
+            </span>
+            <IonIcon
+              aria-hidden="true"
+              icon={calendarOutline}
+              className="text-base text-[var(--secondary-text-color)]"
+            />
             <input
-              className="h-10 w-full appearance-none rounded-md bg-transparent pl-3.5 pr-3 text-sm text-[var(--ion-text-color)] [color-scheme:var(--input-color-scheme)] [&::-webkit-calendar-picker-indicator]:hidden"
+              className="absolute inset-0 h-full w-full opacity-0 [color-scheme:var(--input-color-scheme)]"
               onKeyDown={(e) => {
                 e.preventDefault();
               }}
@@ -105,11 +120,6 @@ const BottomSheetStartDate = ({
               min={MIN_START_DATE}
               max={new Date().toISOString().split("T")[0]}
             ></input>
-            <IonIcon
-              aria-hidden="true"
-              icon={calendarOutline}
-              className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-base text-[var(--secondary-text-color)]"
-            />
           </div>
           <p className="mt-2 text-sm leading-snug text-[var(--secondary-text-color)]">
             Your Salah history starts from this date. Changing it never deletes
