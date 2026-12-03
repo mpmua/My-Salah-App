@@ -256,7 +256,7 @@ const HomePage = ({
           // {...pageTransitionStyles}
           className={`home-page-wrap h-full`}
         >
-          <section className="h-full home-page-components-wrap">
+          <section className="h-full home-page-components-wrap !mr-2">
             <SalahTable
               dbConnection={dbConnection}
               // setUserPreferences={setUserPreferences}

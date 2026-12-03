@@ -352,7 +352,7 @@ const SalahTable = ({
           )}
         </AutoSizer>
         {showSingleCellHint && !isMultiEditMode && (
-          <div className="absolute inset-x-4 top-[7.5rem] z-10 flex items-start gap-3 rounded-[0.875rem] bg-[var(--sheet-group-bg)] px-3.5 py-3 text-sm leading-snug">
+          <div className="absolute left-4 right-6 top-[7.5rem] z-10 flex items-start gap-3 rounded-[0.875rem] bg-[var(--sheet-group-bg)] px-3.5 py-3 text-sm leading-snug">
             <p className="flex-1">
               You can also update a Salah on its own by tapping its dot.
             </p>

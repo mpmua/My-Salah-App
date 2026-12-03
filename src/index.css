@@ -524,7 +524,11 @@ td {
 }
 
 .ReactVirtualized__Table__row {
-  border-bottom: 1px solid var(--table-row-border-color);
+  background: linear-gradient(
+      var(--table-row-border-color),
+      var(--table-row-border-color)
+    )
+    left bottom / calc(100% - 0.5rem) 1px no-repeat;
 }
 
 .ReactVirtualized__Table__rowColumn {
