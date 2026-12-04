@@ -219,7 +219,7 @@ const CalculationMethodOptions = ({
               </IonSelect>
             </div>
             {userPreferences.country !== "" && (
-              <div className="mt-4 rounded-2xl border border-[color:var(--sheet-group-border)] bg-[var(--sheet-group-bg)] p-4">
+              <div className="mt-4 rounded-2xl bg-[var(--sheet-group-bg)] p-4">
                 <p className="text-sm font-semibold text-[var(--secondary-text-color)]">
                   Calculation method
                 </p>

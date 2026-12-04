@@ -225,7 +225,7 @@ const BottomSheetBatchUpdate = ({
                   <p className="mb-1 text-[11px] leading-3 text-[var(--secondary-text-color)]">
                     From
                   </p>
-                  <div className="relative flex h-10 items-center justify-between gap-1.5 rounded-md border border-[color:var(--sheet-group-border)] bg-[var(--sheet-group-bg)] pl-3.5 pr-3 text-sm">
+                  <div className="relative flex h-10 items-center justify-between gap-1.5 rounded-md bg-[var(--sheet-group-bg)] pl-3.5 pr-3 text-sm">
                     <span
                       className={
                         batchUpdateObj.fromDate !== ""
@@ -268,7 +268,7 @@ const BottomSheetBatchUpdate = ({
                   <p className="mb-1 text-[11px] leading-3 text-[var(--secondary-text-color)]">
                     To
                   </p>
-                  <div className="relative flex h-10 items-center justify-between gap-1.5 rounded-md border border-[color:var(--sheet-group-border)] bg-[var(--sheet-group-bg)] pl-3.5 pr-3 text-sm">
+                  <div className="relative flex h-10 items-center justify-between gap-1.5 rounded-md bg-[var(--sheet-group-bg)] pl-3.5 pr-3 text-sm">
                     <span
                       className={
                         batchUpdateObj.toDate !== ""

@@ -34,7 +34,6 @@
   --sheet-icon-bg-color: #e7f0ff;
   --sheet-divider-color: #e3e7ed;
   --sheet-group-bg: #f5f5f5;
-  --sheet-group-border: transparent;
   --sheet-pill-bg: #e6e9ee;
   --sheet-tag-text-color: #0b5bdc;
   --sheet-option-bg: rgb(240, 240, 240);
@@ -96,7 +95,6 @@ body.dark {
   --sheet-icon-bg-color: #212c39;
   --sheet-divider-color: #34363a;
   --sheet-group-bg: #232528;
-  --sheet-group-border: transparent;
   --sheet-pill-bg: #2e3135;
   --sheet-tag-text-color: var(--ion-text-color);
   --sheet-option-bg: rgb(37, 37, 37);
@@ -406,7 +404,6 @@ ion-select.sort-select::part(inner) {
 
 .sheet-group {
   overflow: hidden;
-  border: 1px solid var(--sheet-group-border);
   border-radius: 1rem;
   background: var(--sheet-group-bg);
 }

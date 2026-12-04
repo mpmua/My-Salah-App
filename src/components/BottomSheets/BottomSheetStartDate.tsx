@@ -90,7 +90,7 @@ const BottomSheetStartDate = ({
             {format(parseISO(currentStartDate), "do MMMM yyyy")}
           </p>
           <p className="mt-5 mb-2 font-semibold">New start date</p>
-          <div className="relative flex h-10 items-center justify-between rounded-md border border-[color:var(--sheet-group-border)] bg-[var(--sheet-group-bg)] pl-3.5 pr-3 text-sm">
+          <div className="relative flex h-10 items-center justify-between rounded-md bg-[var(--sheet-group-bg)] pl-3.5 pr-3 text-sm">
             <span
               className={
                 selectedStartDate ? "" : "text-[var(--secondary-text-color)]"

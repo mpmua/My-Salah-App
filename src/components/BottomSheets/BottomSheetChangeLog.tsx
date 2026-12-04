@@ -36,7 +36,7 @@ const BottomSheetChangelog = ({
           {changeLogs.map((item, i) => (
             <section
               key={i}
-              className="mt-3 rounded-2xl border border-[color:var(--sheet-group-border)] bg-[var(--sheet-group-bg)] p-4 first-of-type:mt-5"
+              className="mt-3 rounded-2xl bg-[var(--sheet-group-bg)] p-4 first-of-type:mt-5"
             >
               <p className="flex items-center justify-between gap-3 text-[0.9375rem] font-semibold">
                 v{item.versionNum}
