@@ -4,11 +4,51 @@ import { Capacitor } from "@capacitor/core";
 // 2.Change verisonNum of the first object in changeLogs to a string number (eg "3.0")
 // 3. Add new object to changeLogs Array with its versionNum being the variable LATEST_APP_VERSION
 
-export const LATEST_APP_VERSION: string = "5.7";
+export const LATEST_APP_VERSION: string = "5.8";
 
 export const changeLogs = [
   {
     versionNum: LATEST_APP_VERSION,
+    changes: [
+      {
+        heading: "Improvement: Home Page Spacing",
+        text: (
+          <>
+            <strong>Improved:</strong> The Salah columns on the Home page have
+            been spread out a little, so they make better use of the screen's
+            width.
+          </>
+        ),
+      },
+      {
+        heading: "Improvement: Change Start Date",
+        text: (
+          <>
+            <strong>Improved:</strong> The new start date (in the change start
+            date bottom sheet) is now written out in full (for example, 2nd June
+            2025), matching the current start date.
+          </>
+        ),
+      },
+      ...(Capacitor.getPlatform() === "android"
+        ? [
+            {
+              heading: "Improvement: Google Play Requirements",
+              text: (
+                <>
+                  <strong>Improved:</strong> The app has been updated to meet
+                  Google Play's new code optimisation requirements. This
+                  also makes the app smaller, so it takes up less space on your
+                  phone.
+                </>
+              ),
+            },
+          ]
+        : []),
+    ],
+  },
+  {
+    versionNum: "5.7",
     changes: [
       {
         heading: "Fix: Streak Counter",
@@ -60,8 +100,8 @@ export const changeLogs = [
               heading: "Fix: iOS 27 Compatibility",
               text: (
                 <>
-                  <strong>Fixed:</strong> Resolved an issue that stopped the
-                  app from working on devices running iOS 27.
+                  <strong>Fixed:</strong> Resolved an issue that stopped the app
+                  from working on devices running iOS 27.
                 </>
               ),
             },

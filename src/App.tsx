@@ -309,7 +309,7 @@ const App = () => {
       localStorage.getItem("appVersion") &&
       localStorage.getItem("appVersion") !== LATEST_APP_VERSION
     ) {
-      setShowChangelogSheet(true);
+      // setShowChangelogSheet(true);
       localStorage.setItem("appVersion", LATEST_APP_VERSION);
     }
   }, []);
