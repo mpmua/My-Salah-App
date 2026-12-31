@@ -35,7 +35,7 @@ import {
 import { IonButton } from "@ionic/react";
 
 const BOX_POP_DELAY_MS = 300;
-const BOX_POP_DURATION_MS = 500;
+const BOX_POP_DURATION_MS = 700;
 
 interface SalahTableProps {
   dbConnection: React.MutableRefObject<SQLiteDBConnection | undefined>;
