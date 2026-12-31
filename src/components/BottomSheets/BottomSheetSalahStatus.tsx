@@ -663,8 +663,6 @@ const BottomSheetSalahStatus = ({
               if (salahStatus) {
                 await addOrModifySalah();
                 setShowUpdateStatusModal(false);
-                // Pass the saved cells now: onSheetCloseCleanup clears the
-                // selection straight after.
                 popSavedBoxes(selectedSalahAndDate);
                 onSheetCloseCleanup();
               }

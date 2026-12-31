@@ -34,8 +34,7 @@ import {
 } from "../../utils/helpers";
 import { IonButton } from "@ionic/react";
 
-// The "pop" a box plays after its status is saved (see popSavedBoxes).
-const BOX_POP_DELAY_MS = 300; // lets the status sheet finish closing first
+const BOX_POP_DELAY_MS = 300;
 const BOX_POP_DURATION_MS = 500;
 
 interface SalahTableProps {
