@@ -42,7 +42,7 @@ interface SalahStatusBottomSheetProps {
   >;
   fetchedSalahData: SalahRecordsArrayType;
   userPreferences: userPreferencesType;
-  setShowBoxAnimation: React.Dispatch<React.SetStateAction<boolean>>;
+  popSavedBoxes: (savedSalahAndDate: SalahByDateObjType) => void;
   showUpdateStatusModal: boolean;
   setShowUpdateStatusModal: React.Dispatch<React.SetStateAction<boolean>>;
   selectedSalahAndDate: SalahByDateObjType;
@@ -57,7 +57,7 @@ const BottomSheetSalahStatus = ({
   setFetchedSalahData,
   fetchedSalahData,
   selectedSalahAndDate,
-  setShowBoxAnimation,
+  popSavedBoxes,
   resetSelectedSalahAndDate,
   setIsMultiEditMode,
   isMultiEditMode,
@@ -663,7 +663,9 @@ const BottomSheetSalahStatus = ({
               if (salahStatus) {
                 await addOrModifySalah();
                 setShowUpdateStatusModal(false);
-                setShowBoxAnimation(true);
+                // Pass the saved cells now: onSheetCloseCleanup clears the
+                // selection straight after.
+                popSavedBoxes(selectedSalahAndDate);
                 onSheetCloseCleanup();
               }
             }}

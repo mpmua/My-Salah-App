@@ -1,6 +1,6 @@
 import "react-virtualized/styles.css";
 import { Column, Table, AutoSizer } from "react-virtualized";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   HiOutlineChevronDoubleUp,
   HiChevronDoubleDown,
@@ -33,6 +33,10 @@ import {
   // updateUserPrefs,
 } from "../../utils/helpers";
 import { IonButton } from "@ionic/react";
+
+// The "pop" a box plays after its status is saved (see popSavedBoxes).
+const BOX_POP_DELAY_MS = 300; // lets the status sheet finish closing first
+const BOX_POP_DURATION_MS = 500;
 
 interface SalahTableProps {
   dbConnection: React.MutableRefObject<SQLiteDBConnection | undefined>;
@@ -78,8 +82,7 @@ const SalahTable = ({
   const resetSelectedSalahAndDate = () => {
     setSelectedSalahAndDate({});
   };
-  const [showBoxAnimation, setShowBoxAnimation] = useState(false);
-  const clonedSelectedSalahAndDate = useRef<SalahByDateObjType>({});
+  const [poppingBoxes, setPoppingBoxes] = useState<SalahByDateObjType>({});
   const [showSingleCellHint, setShowSingleCellHint] = useState(false);
   const [showSettingsTipsSheet, setShowSettingsTipsSheet] = useState(false);
   const [isSettingsTipsPending, setIsSettingsTipsPending] = useState(false);
@@ -87,9 +90,13 @@ const SalahTable = ({
 
   const tableRef = useRef<Table | null>(null);
 
-  useEffect(() => {
-    clonedSelectedSalahAndDate.current = { ...selectedSalahAndDate };
-  }, [selectedSalahAndDate]);
+  const popSavedBoxes = (savedSalahAndDate: SalahByDateObjType) => {
+    setTimeout(() => setPoppingBoxes(savedSalahAndDate), BOX_POP_DELAY_MS);
+    setTimeout(
+      () => setPoppingBoxes({}),
+      BOX_POP_DELAY_MS + BOX_POP_DURATION_MS,
+    );
+  };
 
   useEffect(() => {
     if (isSettingsTipsPending && !showUpdateStatusModal) {
@@ -291,41 +298,21 @@ const SalahTable = ({
                             // }
                           />
                         ) : (
-                          <AnimatePresence>
-                            <motion.div
-                              // key={`${i}-${rowData.date}`}
-                              {...(showBoxAnimation &&
-                              clonedSelectedSalahAndDate.current[
-                                rowData.date
-                              ]?.includes(salahName)
-                                ? {
-                                    initial: { scale: 0 },
-                                    // animate: { scale: [1.3, 1] },
-                                    animate: { scale: 1.3 },
-                                    transition: {
-                                      type: "spring",
-                                      stiffness: 300,
-                                      damping: 10,
-                                      mass: 1,
-                                      delay: 0.3,
-                                    },
-                                  }
-                                : {})}
-                              onAnimationComplete={() => {
-                                setShowBoxAnimation(false);
-                                clonedSelectedSalahAndDate.current = {};
-                              }}
-                              style={{
-                                backgroundColor:
-                                  salahStatusColorsHexCodes[
-                                    rowData.salahs[
-                                      salahName
-                                    ] as keyof typeof salahStatusColorsHexCodes
-                                  ],
-                              }}
-                              className={`${salahTableIndividualSquareStyles}`}
-                            ></motion.div>
-                          </AnimatePresence>
+                          <div
+                            style={{
+                              backgroundColor:
+                                salahStatusColorsHexCodes[
+                                  rowData.salahs[
+                                    salahName
+                                  ] as keyof typeof salahStatusColorsHexCodes
+                                ],
+                            }}
+                            className={`${salahTableIndividualSquareStyles} ${
+                              poppingBoxes[rowData.date]?.includes(salahName)
+                                ? "animate-box-pop"
+                                : ""
+                            }`}
+                          ></div>
                         )}
                         <div
                           className={`absolute inset-0 transition-[opacity,visibility] duration-300 ${
@@ -460,7 +447,7 @@ const SalahTable = ({
         setFetchedSalahData={setFetchedSalahData}
         fetchedSalahData={fetchedSalahData}
         userPreferences={userPreferences}
-        setShowBoxAnimation={setShowBoxAnimation}
+        popSavedBoxes={popSavedBoxes}
         selectedSalahAndDate={selectedSalahAndDate}
         resetSelectedSalahAndDate={resetSelectedSalahAndDate}
         setIsMultiEditMode={setIsMultiEditMode}
