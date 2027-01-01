@@ -97,8 +97,8 @@ export const salahStatusColorsHexCodes = {
   "male-alone": "#D4B245",
   "female-alone": "#5FAE82",
   excused: "#8C4FB5",
-  late: "#D9653B",
-  missed: "#E63946",
+  late: "#E97D56",
+  missed: "#C62F3B",
   "": "#585858",
 };
 
